@@ -1,0 +1,178 @@
+# Excel Cheat Sheet for Analysts
+Keyboard shortcuts, formulas, and LIHTC-specific calculations.
+
+---
+
+## NAVIGATION
+
+<details>
+<summary>Move around fast</summary>
+
+Ctrl + Arrow — jump to edge of data  
+Ctrl + Home — go to top of sheet  
+Ctrl + End — go to last used cell  
+Ctrl + Page Up / Down — change worksheets  
+Ctrl + G — go to specific cell  
+
+</details>
+
+---
+
+## EDITING
+
+<details>
+<summary>Edit and copy</summary>
+
+F2 — edit cell  
+Ctrl + Enter — fill multiple cells  
+Alt + Enter — new line inside a cell  
+Ctrl + D — copy down  
+Ctrl + R — copy right  
+Ctrl + Shift + L — toggle filter  
+Ctrl + Z — undo  
+Ctrl + Y — redo  
+
+</details>
+
+---
+
+## FORMULAS (CORE)
+
+<details>
+<summary>Everyday formulas</summary>
+
+### VLOOKUP  
+=VLOOKUP(A2, Table!A:D, 2, FALSE)
+
+### INDEX + MATCH  
+=INDEX(B:B, MATCH(A2, A:A, 0))
+
+### XLOOKUP  
+=XLOOKUP(A2, A:A, B:B)
+
+### SUMIF  
+=SUMIF(A:A, "TX", B:B)
+
+### SUMIFS  
+=SUMIFS(B:B, A:A, "TX", C:C, ">1000")
+
+### IF  
+=IF(A1>100, "Pass", "Fail")
+
+### IFERROR  
+=IFERROR(formula, "")
+
+</details>
+
+---
+
+## NUMBERS & FORMATTING
+
+<details>
+<summary>Clean and format data</summary>
+
+Ctrl + Shift + $ — currency  
+Ctrl + Shift + % — percent  
+Ctrl + Shift + # — date  
+Alt + H + H — cell color  
+Alt + H + F + C — font color  
+Alt + H + B — borders  
+Alt + H + W — wrap text  
+Ctrl + T — convert to table  
+Alt + H + D + C — clear formatting  
+
+</details>
+
+---
+
+## COLUMN & ROW CONTROL
+
+<details>
+<summary>Resize and organize</summary>
+
+Alt + H + O + I — auto-fit columns  
+Alt + H + O + A — auto-fit rows  
+Alt + H + O + W — set width manually  
+Alt + H + A + C — center alignment  
+
+</details>
+
+---
+
+## LIHTC FORMULAS (REAL ESTATE)
+
+<details>
+<summary>Low Income Housing Tax Credit (LIHTC)</summary>
+
+### Rent Limit Lookup by Unit Type
+=VLOOKUP(UnitType, Limits!A:D, 3, FALSE)
+
+### AMI Lookup
+=XLOOKUP(AMI, Limits!A:A, Limits!C:C)
+
+### Rent Compliance Check
+=IF(Rent > MaxRent, "NON-COMPLIANT", "OK")
+
+### Over-Income Check
+=IF(Income > IncomeLimit, "OVER-INCOME", "OK")
+
+### Occupancy Rate
+=OccupiedUnits / TotalUnits
+
+### Vacancy Rate
+=VacantUnits / TotalUnits
+
+### Utility Allowance Adjustment
+=GrossRent - UtilityAllowance
+
+### Total Rent by Property
+=SUMIF(PropertyRange, "Property A", RentRange)
+
+### Count Non-Compliant Units
+=COUNTIF(StatusRange, "NON-COMPLIANT")
+
+### Annual Rent Increase %
+=(NewRent - OldRent) / OldRent
+
+### Income to Rent Ratio
+=TenantIncome / AnnualRent
+
+</details>
+
+---
+
+## DATA REVIEW
+
+<details>
+<summary>Analyze and audit</summary>
+
+Ctrl + ` — show formulas  
+Ctrl + Shift + Arrow — select blocks  
+Alt + A + T — filter by color  
+Alt + H + S + F — sort  
+Remove gridlines for reports  
+
+</details>
+
+---
+
+## STYLE RULES
+
+<details>
+<summary>Professional formatting tips</summary>
+
+Freeze headers  
+Use currency formatting  
+Auto-fit columns  
+Avoid merged cells  
+Use light colors only  
+Bold totals  
+Convert to tables  
+Remove gridlines before exporting  
+
+</details>
+
+---
+
+_Last Updated: November 2025_
+
